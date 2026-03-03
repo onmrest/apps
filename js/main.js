@@ -157,43 +157,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Contact form ---
     const contactForm = document.getElementById('contactForm');
 
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const btn = contactForm.querySelector('button[type="submit"]');
-        const originalText = btn.innerHTML;
-
-        btn.innerHTML = '<span>جاري الإرسال...</span>';
-        btn.disabled = true;
-
-        setTimeout(() => {
-            btn.innerHTML = '<span>تم الإرسال بنجاح!</span>';
-            btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
-
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.style.background = '';
-                btn.disabled = false;
-                contactForm.reset();
-            }, 2000);
-        }, 1500);
-    });
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            const btn = contactForm.querySelector('button[type="submit"]');
+            if (!btn) return;
+            btn.innerHTML = '<span>جاري الإرسال...</span>';
+            btn.disabled = true;
+            // Let form submit normally (PHP handles it)
+        });
+    }
 
     // --- Newsletter form ---
     const newsletterForm = document.getElementById('newsletterForm');
 
-    newsletterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = newsletterForm.querySelector('input');
-        const originalPlaceholder = input.placeholder;
-
-        input.value = '';
-        input.placeholder = 'تم الاشتراك بنجاح!';
-
-        setTimeout(() => {
-            input.placeholder = originalPlaceholder;
-        }, 2000);
-    });
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+            // Let form submit to API normally
+        });
+    }
 
     // --- Hero particles ---
     const particlesContainer = document.getElementById('particles');
@@ -256,6 +237,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     `;
     document.head.appendChild(style);
+
+    // --- Show WhatsApp button in nav after scroll ---
+    const navWhatsapp = document.getElementById('navWhatsapp');
+    if (navWhatsapp) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 200) {
+                navWhatsapp.style.display = 'inline-flex';
+            } else {
+                navWhatsapp.style.display = 'none';
+            }
+        });
+    }
 
     // --- Smooth scroll for anchor links ---
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

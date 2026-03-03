@@ -1537,3 +1537,40 @@ img {
         font-size: 0.8rem;
     }
 }
+
+/* ========================================
+   PAGINATION
+   ======================================== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+}
+
+.pagination__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 16px;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+    font-family: var(--font);
+}
+
+.pagination__btn:hover,
+.pagination__btn.active {
+    background: var(--gradient);
+    border-color: var(--primary);
+    color: var(--dark);
+}
+

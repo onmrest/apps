@@ -1,0 +1,5 @@
+# Only allow image files
+<FilesMatch "\.(?!jpg|jpeg|png|gif|webp|svg)[^.]+$">
+    Deny from all
+</FilesMatch>
+Options -Indexes

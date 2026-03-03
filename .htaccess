@@ -1,0 +1,16 @@
+Options -Indexes
+
+# PHP error handling (disable on production)
+php_flag display_errors Off
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "\.(db|sqlite|sql|log|env)$">
+    Deny from all
+</FilesMatch>
